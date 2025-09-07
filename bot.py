@@ -890,3 +890,4 @@ if __name__ == "__main__":
             f"{Fore.WHITE + Style.BRIGHT} | {Style.RESET_ALL}"
             f"{Fore.RED + Style.BRIGHT}[ EXIT ] Onchain GM - BOT{Style.RESET_ALL}                                       "                              
         )
+        
