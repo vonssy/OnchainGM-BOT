@@ -11,7 +11,9 @@ import asyncio, random, time, json, re, os, pytz
 
 load_dotenv()
 
+IS_GIWA = str(os.getenv("GIWA_NETWORK", "FALSE")).strip().lower() == "true"
 IS_GOKITE = str(os.getenv("GOKITE_NETWORK", "FALSE")).strip().lower() == "true"
+IS_INTUITION = str(os.getenv("INTUITION_NETWORK", "FALSE")).strip().lower() == "true"
 IS_PHAROS = str(os.getenv("PHAROS_NETWORK", "FALSE")).strip().lower() == "true"
 IS_RISE   = str(os.getenv("RISE_NETWORK", "FALSE")).strip().lower() == "true"
 IS_XOS    = str(os.getenv("XOS_NETWORK", "FALSE")).strip().lower() == "true"
@@ -20,6 +22,21 @@ wib = pytz.timezone('Asia/Jakarta')
 class GM:
     def __init__(self) -> None:
         self.BASE_API = "https://zevzyzupcazraidfuegn.supabase.co/rest/v1"
+        self.GIWA_NETWORK = {
+            "network_name": "Giwa Sepolia",
+            "ticker": "ETH",
+            "rpc_url": "https://sepolia-rpc.giwa.io/",
+            "explorer": "https://sepolia-explorer.giwa.io/tx/",
+            "network_id": 91342,
+            "onchain_gm": {
+                "contract": "0x59c27c39A126a9B5eCADdd460C230C857e1Deb35"
+            },
+            "deploy": {
+                "contract": "0xa3d9Fbd0edB10327ECB73D2C72622E505dF468a2",
+                "amount": 0.000035,
+            },
+            "gas_fee": 0.001
+        }
         self.GOKITE_NETWORK = {
             "network_name": "Gokite",
             "ticker": "KITE",
@@ -34,6 +51,21 @@ class GM:
                 "amount": 0.0005,
             },
             "gas_fee": 0.001
+        }
+        self.INTUITION_NETWORK = {
+            "network_name": "Intuition",
+            "ticker": "tTRUST",
+            "rpc_url": "https://testnet.rpc.intuition.systems/http",
+            "explorer": "https://testnet.explorer.intuition.systems/tx/",
+            "network_id": 13579,
+            "onchain_gm": {
+                "contract": "0x59c27c39A126a9B5eCADdd460C230C857e1Deb35"
+            },
+            "deploy": {
+                "contract": "0x235e23954ACde3b6308A087Ee0C44a1a85F5D041",
+                "amount": 0.002,
+            },
+            "gas_fee": 0.1
         }
         self.PHAROS_NETWORK = {
             "network_name": "Pharos",
@@ -52,7 +84,7 @@ class GM:
         }
         self.RISE_NETWORK = {
             "network_name": "RISE",
-            "ticker": "RISE",
+            "ticker": "ETH",
             "rpc_url": "https://testnet.riselabs.xyz/",
             "explorer": "https://explorer.testnet.riselabs.xyz/tx/",
             "network_id": 11155931,
@@ -799,8 +831,12 @@ class GM:
                 accounts = [line.strip() for line in file if line.strip()]
 
             enabled_networks = []
+            if IS_GIWA:
+                enabled_networks.append(self.GIWA_NETWORK)
             if IS_GOKITE:
                 enabled_networks.append(self.GOKITE_NETWORK)
+            if IS_INTUITION:
+                enabled_networks.append(self.INTUITION_NETWORK)
             if IS_PHAROS:
                 enabled_networks.append(self.PHAROS_NETWORK)
             if IS_RISE:
@@ -890,4 +926,3 @@ if __name__ == "__main__":
             f"{Fore.WHITE + Style.BRIGHT} | {Style.RESET_ALL}"
             f"{Fore.RED + Style.BRIGHT}[ EXIT ] Onchain GM - BOT{Style.RESET_ALL}                                       "                              
         )
-        

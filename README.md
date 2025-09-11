@@ -1,8 +1,16 @@
-# Onchain GM BOT [KITE AI, PHAROS, RISE, XOS]
+# Onchain GM BOT
 Onchain GM BOT
 
 - Register Here : [Onchain GM](https://onchaingm.com/)
 - Sign With New EVM Wallet
+
+## Supported Network
+  - Giwa Sepolia
+  - Gokite
+  - Intuition
+  - Pharos
+  - Rise
+  - Xos
 
 ## Features
 
